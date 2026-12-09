@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import joblib
+import xgboost as xgb
 import os
 from pathlib import Path
 
@@ -10,18 +11,25 @@ from pathlib import Path
 # 1. LOAD SAVED MODELS FROM PROJECT FOLDER
 # =====================================================
 
+MODELS_DIR = Path(__file__).resolve().parent.parent / "Models"
 MODEL_PATH = Path(os.environ.get(
     "FITPULSE_MODEL_PATH",
-    str(Path(__file__).resolve().parent.parent / "Models" / "fitpulse_models.pkl")
+    str(MODELS_DIR / "fitpulse_models_portable.pkl")
+))
+XGB_PATH = Path(os.environ.get(
+    "FITPULSE_XGB_PATH",
+    str(MODELS_DIR / "xgboost_model.json")
 ))
 
-if not MODEL_PATH.is_file():
-    raise FileNotFoundError(
-        f"Model bundle not found: {MODEL_PATH}. "
-        "Place the trusted fitpulse_models.pkl in the Models folder."
-    )
+for required_path in (MODEL_PATH, XGB_PATH):
+    if not required_path.is_file():
+        raise FileNotFoundError(f"Required model file not found: {required_path}")
 
+# Load trusted project artifacts only.
 bundle = joblib.load(MODEL_PATH)
+xgb_model = xgb.XGBRegressor()
+xgb_model.load_model(str(XGB_PATH))
+bundle["models"]["XGBoost"] = xgb_model
 
 models = bundle["models"]
 encoder = bundle["encoder"]
