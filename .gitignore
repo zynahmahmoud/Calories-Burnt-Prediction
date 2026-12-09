@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Allow the final application model
+!/Models/best_xgboost_model.pkl
+
+
