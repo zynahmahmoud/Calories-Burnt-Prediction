@@ -1,0 +1,10 @@
+# FITPULSE AI - Python 3.13 recommended (Colab environment)
+# Install: python -m pip install -r requirements.txt
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+joblib==1.6.0
+gradio==6.32.0
+matplotlib>=3.9,<4
+seaborn>=0.13,<1
