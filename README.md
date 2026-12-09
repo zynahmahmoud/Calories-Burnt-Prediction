@@ -72,7 +72,7 @@ The portable bundle holds five models and preprocessing objects; XGBoost is load
 
 | Team member | Responsibility | Notebook / Deliverable |
 |---|---|---|
-| Admin / Team Leader | Bonus models, hyperparameter tuning, Gradio GUI, and final integration | `05_Bonus_Models.ipynb`, `App/app.py`, project files |
+| zeina / Team Leader | Bonus models, hyperparameter tuning, Gradio GUI, and final integration | `05_Bonus_Models.ipynb`, `App/app.py`, project files |
 | Maryam | Exploratory Data Analysis | `01_EDA.ipynb` |
 | Joseph | Data Preprocessing | `02_Preprocessing.ipynb` |
 | Gad | Simple and Multiple Linear Regression | `03_Linear_Models.ipynb` |
