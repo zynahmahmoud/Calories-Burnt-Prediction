@@ -1,0 +1,7 @@
+CV Rank,Model,CV RMSE Mean,CV RMSE Std,CV Folds,CV Method
+1,XGBoost Regressor,1.755587514123866,0.11264830296618632,5,5-Fold CV using tuned parameters
+2,Extra Trees Regressor,2.4786746663437333,0.07885886401656766,5,5-Fold CV using tuned parameters
+3,Random Forest Regressor,3.0014358185210717,0.13015748877122157,5,5-Fold CV using tuned parameters
+4,Decision Tree Regressor,5.459776586452473,0.2509975378628406,5,5-Fold CV using tuned parameters
+5,Multiple Linear Regression,11.270090468557195,0.1634833554108063,5,5-Fold CV using tuned parameters
+6,Simple Linear Regression,18.408110457996163,0.22980073704844844,5,5-Fold CV using tuned parameters
